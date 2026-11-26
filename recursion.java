@@ -1,7 +1,43 @@
 public class recursion {
 
-    public static boolean first_occurance(int key, int i) {
+    // Pairing Problem
+    public static int friends(int n) {
+        if (n == 1 || n == 2) {
+            return n;
+        }
+        int fm1 = friends(n - 1);
+        int fm2 = friends(n - 2);
+        int pairs = (n - 1) * fm2;
 
+        int total = fm1 + pairs;
+        return total;
+
+    }
+
+    // Remove Duplicates
+    public static void Remove_Duplicates(String str, int idx, StringBuilder output, boolean character[]) {
+        if (idx == str.length()) {
+            System.out.println(output);
+            return;
+        }
+
+        if (character[(str.charAt(idx)) - 'a'] == true) {
+            Remove_Duplicates(str, idx + 1, output, character);
+        } else {
+            character[(str.charAt(idx)) - 'a'] = true;
+            Remove_Duplicates(str, idx + 1, output.append(str.charAt(idx)), character);
+        }
+    }
+
+    // Print x power n
+    public static int xpn(int x, int n) {
+        if (n == 1) {
+            return x;
+        }
+        return (x * xpn(x, n - 1));
+    }
+
+    // check if array is sorted
     public static boolean sorted(int arr[], int i) {
         if (i == arr.length - 1) {
             return true;
@@ -60,8 +96,7 @@ public class recursion {
     }
 
     public static void main(String[] args) {
-        int i = 0;
-        int arr[] = { 1, 2, 3, 4, 5 };
-        System.out.println(sorted(5, 0));
+        StringBuilder output = new StringBuilder("");
+        System.out.println(friends(3));
     }
 }
