@@ -2,6 +2,11 @@ public class Divide {
 
     // Quick Sort
     public static void Quicksort(int arr[], int si, int ei) {
+        int tarr[] = new int[ei];
+        for (int i = 0; i <= ei; i++) {
+            tarr[i] = arr[i];
+        }
+
     }
 
     public static void mergeSort(int arr[], int si, int ei) {
