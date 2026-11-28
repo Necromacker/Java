@@ -2,31 +2,49 @@ public class Divide {
 
     // Quick Sort
     public static void Quicksort(int arr[], int si, int ei) {
-        int tarr[] = new int[ei];
-        for (int i = 0; i <= ei; i++) {
-            tarr[i] = arr[i];
+        if (si >= ei) {
+            return;
         }
-
+        int pivot = arr[ei];
+        int j = si;
+        for (int i = si; i < ei; i++) {
+            if (arr[i] < pivot) {
+                int temp = arr[j];
+                arr[j] = arr[i];
+                arr[i] = temp;
+                j++;
+            }
+        }
+        int temp = arr[j];
+        arr[j] = arr[ei];
+        arr[ei] = temp;
+        Quicksort(arr, si, j - 1);
+        Quicksort(arr, j + 1, ei);
     }
 
+    // Print Array
+    public static void PrintArr(int arr[]) {
+        for (int i = 0; i < arr.length; i++) {
+            System.out.print(arr[i] + " ");
+        }
+    }
+
+    // Merge Sort
     public static void mergeSort(int arr[], int si, int ei) {
         if (si >= ei) {
             return;
         }
-        int mid = si + (ei - si) / 2; // or = (si + ei) / 2;
+        int mid = si + (ei - si) / 2;
         mergeSort(arr, si, mid);
         mergeSort(arr, mid + 1, ei);
-
         merge(arr, si, mid, ei);
     }
 
-    // merge method to merge the sorted parts
     public static void merge(int arr[], int si, int mid, int ei) {
         int temp[] = new int[ei - si + 1];
-        int i = si; // idx for 1st sorted part
-        int j = mid + 1; // idx for 2nd sorted part
-        int k = 0; // idx for temp
-
+        int i = si;
+        int j = mid + 1;
+        int k = 0;
         while (i <= mid && j <= ei) {
             if (arr[i] < arr[j]) {
                 temp[k] = arr[i];
@@ -37,29 +55,20 @@ public class Divide {
             }
             k++;
         }
-
-        // for leftover elements of 1st sorted part
         while (i <= mid) {
             temp[k++] = arr[i++];
         }
-
-        // for leftover elements of 2nd sorted part
         while (j <= ei) {
             temp[k++] = arr[j++];
         }
-
-        // copy temp to original array
         for (k = 0, i = si; k < temp.length; k++, i++) {
             arr[i] = temp[k];
         }
     }
 
     public static void main(String args[]) {
-        int arr[] = { 6, 3, 9, 5, 2, 8 };
-        mergeSort(arr, 0, arr.length - 1);
-
-        for (int num : arr) {
-            System.out.print(num + " ");
-        }
+        int arr[] = { 9, 5, 8, 3, 5, 2, 0 };
+        Quicksort(arr, 0, arr.length - 1);
+        PrintArr(arr);
     }
 }
