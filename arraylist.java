@@ -8,22 +8,40 @@ public class arraylist {
         list.set(ind2, temp);
     }
 
+    public static int maxwater(ArrayList<Integer> list) {
+        int lp = 0;
+        int rp = list.size() - 1;
+        int maxwater = 0;
+
+        while (lp < rp) {
+            int width = rp - lp;
+            int height = Math.min(list.get(lp), list.get(rp));
+            int currwater = width * height;
+            maxwater = Math.max(currwater, maxwater);
+            if (lp < rp) {
+                lp++;
+            } else {
+                rp--;
+            }
+        }
+
+        return maxwater;
+    }
+
     public static void main(String[] args) {
-        ArrayList<ArrayList<Integer>> mainlist = new ArrayList<>();
 
         ArrayList<Integer> list = new ArrayList<>();
         list.add(1);
+        list.add(8);
+        list.add(6);
         list.add(2);
+        list.add(5);
+        list.add(4);
+        list.add(8);
+        list.add(3);
+        list.add(7);
 
-        ArrayList<Integer> list1 = new ArrayList<>();
-        list1.add(3);
-        list1.add(4);
-        list1.add(5);
-
-        mainlist.add(list);
-        mainlist.add(list1);
-
-        System.out.println(mainlist);
+        System.out.println(maxwater(list));
     }
 
 }
