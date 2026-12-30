@@ -34,6 +34,18 @@ public class linkedlist {
         tail = newnode;
     }
 
+    public void addMid(int idx, int data) {
+        Node newNode = new Node(data);
+        Node temp = head;
+        int i = 0;
+        while (i < idx - 1) {
+            temp = temp.next;
+            i++;
+        }
+        newNode.next = temp.next;
+        temp.next = newNode;
+    }
+
     public void print() {
         Node temp = head;
         while (temp != null) {
@@ -45,9 +57,10 @@ public class linkedlist {
 
     public static void main(String[] args) {
         linkedlist l1 = new linkedlist();
-
         l1.addFirst(1);
         l1.addLast(3);
+        l1.print();
+        l1.addMid(1, 2);
         l1.print();
     }
 
