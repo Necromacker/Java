@@ -34,10 +34,21 @@ public class linkedlist {
         tail = newnode;
     }
 
+    public void print() {
+        Node temp = head;
+        while (temp != null) {
+            System.out.print(temp.data + "->");
+            temp = temp.next;
+        }
+        System.out.println("Null");
+    }
+
     public static void main(String[] args) {
-        LinkedList l1 = new LinkedList<>();
+        linkedlist l1 = new linkedlist();
+
         l1.addFirst(1);
         l1.addLast(3);
+        l1.print();
     }
 
 }
