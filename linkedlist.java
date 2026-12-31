@@ -67,6 +67,19 @@ public class linkedlist {
         size--;
     }
 
+    public static int search(int key) {
+        Node temp = head;
+        int i = 0;
+        while (temp != null) {
+            if (temp.data == key) {
+                return i;
+            }
+            temp = temp.next;
+            i++;
+        }
+        return -1;
+    }
+
     public void print() {
         Node temp = head;
         while (temp != null) {
@@ -81,9 +94,9 @@ public class linkedlist {
         l1.addFirst(1);
         l1.addLast(3);
         l1.addMid(1, 2);
-        l1.print();
         l1.removelast();
-        l1.print();
+        System.out.println(search(1));
+
     }
 
 }
